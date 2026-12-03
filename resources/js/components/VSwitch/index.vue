@@ -7,7 +7,8 @@ const props = defineProps({
     label: string(),
     tooltip: bool().def(false),
     type: oneOf(['inline', 'block', 'default']).def('default'),
-    id: string().def('')
+    id: string().def(''),
+    disabled: bool().def(false)
 });
 const emit = defineEmits(["update:modelValue"]);
 const updateValue = (event) => {
@@ -18,7 +19,7 @@ const updateValue = (event) => {
 <template>
     <div class="flex" v-if="type === 'inline'">
         <div class="form-switch">
-            <input type="checkbox" :id="label + id" class="sr-only" @change="updateValue" :checked="modelValue" />
+            <input type="checkbox" :id="label + id" class="sr-only" @change="updateValue" :checked="modelValue" :disabled="disabled" />
             <label class="bg-slate-400" :for="label + id">
                 <span class="bg-white shadow-sm" aria-hidden="true"></span>
                 <span class="sr-only">Enable smart sync</span>
@@ -29,6 +30,7 @@ const updateValue = (event) => {
             <VTooltip size="lg" v-if="tooltip" class="ml-1">
                 <slot name="tooltip" />
             </VTooltip>
+
         </div>
     </div>
 
@@ -40,7 +42,7 @@ const updateValue = (event) => {
             </VTooltip>
         </div>
         <div class="form-switch">
-            <input type="checkbox" :id="label" class="sr-only" @change="updateValue" :checked="modelValue" />
+            <input type="checkbox" :id="label" class="sr-only" @change="updateValue" :checked="modelValue" :disabled="disabled" />
             <label class="bg-slate-400" :for="label">
                 <span class="bg-white shadow-sm" aria-hidden="true"></span>
                 <span class="sr-only">Enable smart sync</span>
@@ -49,7 +51,7 @@ const updateValue = (event) => {
     </div>
    
     <div class="form-switch" v-else>
-        <input type="checkbox" :id="label" class="sr-only" @change="updateValue" :checked="modelValue" />
+        <input type="checkbox" :id="label" class="sr-only" @change="updateValue" :checked="modelValue" :disabled="disabled" />
         <label class="bg-slate-400" :for="label">
             <span class="bg-white shadow-sm" aria-hidden="true"></span>
             <span class="sr-only">Enable smart sync</span>

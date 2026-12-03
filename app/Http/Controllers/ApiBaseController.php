@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\ApiGeneralException;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Http\Controllers\Controller;
 
 class ApiBaseController extends Controller
 {
-    public function exceptionError($exception, $status = 400)
+    public function exceptionError($e, $exception, $status = 400)
     {
+        report(new ApiGeneralException($e));
         return response()->json([
             'meta' => [
                 "success" => false,
@@ -73,5 +75,5 @@ class ApiBaseController extends Controller
 
 
         return $data['results']->setPath(url()->current() . '?' . http_build_query(['per_page' => $per_page]));
-    } 
+    }
 }

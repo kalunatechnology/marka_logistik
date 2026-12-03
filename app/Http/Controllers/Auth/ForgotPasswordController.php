@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Auth;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Support\Facades\Password;
 
 class ForgotPasswordController extends Controller
 {
@@ -36,10 +38,32 @@ class ForgotPasswordController extends Controller
         ]);
     }
 
+    public function sendResetLinkToEmail(Request $request)
+    {
+        $this->validateEmail($request);
+
+        // validate the email will be registered in the system
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'message' => 'Email not found'
+            ], 422);
+        }
+
+        $response = $this->broker()->sendResetLink(
+            $this->credentials($request)
+        );
+
+        return $response == Password::RESET_LINK_SENT
+            ? $this->sendResetLinkResponse($request, $response)
+            : $this->sendResetLinkFailedResponse($request, $response);
+    }
+
     protected function sendResetLinkFailedResponse(Request $request, $response)
     {
         return response()->json([
-            'message' => 'Something wrong, please try again later'
+            'message' => "Something wrong, please try again later [$response]"
         ], 422);
     }
 }

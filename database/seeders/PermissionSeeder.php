@@ -2,6 +2,23 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\Permissions\AuditPermissions;
+use Database\Seeders\Permissions\CarUnitEquipmentPermissions;
+use Database\Seeders\Permissions\CarUnitPermissions;
+use Database\Seeders\Permissions\DataPermissions;
+use Database\Seeders\Permissions\DeliveriesMenuPermissions;
+use Database\Seeders\Permissions\DeliveryDetailPermissions;
+use Database\Seeders\Permissions\DriversPermissions;
+use Database\Seeders\Permissions\GeneralPermissions;
+use Database\Seeders\Permissions\IncidentReportPermissions;
+use Database\Seeders\Permissions\LocationPoolPermissions;
+use Database\Seeders\Permissions\MovementUseCasePermissions;
+use Database\Seeders\Permissions\OnroadCallingStepsPermissions;
+use Database\Seeders\Permissions\RedinessPermissions;
+use Database\Seeders\Permissions\SettingSystemsPermissions;
+use Database\Seeders\Permissions\TrailerPermissions;
+use Database\Seeders\Permissions\TrailerQuestionsPermissions;
+use Database\Seeders\Permissions\UserManagementPermissions;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 
@@ -15,73 +32,26 @@ class PermissionSeeder extends Seeder
     public function run()
     {
         $permissions = [
-            // General Group
-            [
-                'group' => 'general',
-                'sub_group' => [
-                    [
-                        'name' => 'dashboard',
-                        'permission' => [
-                            [
-                                'name' => 'view_general_dashboard',
-                                'label' => 'View Dashboard Overview',
-                            ]
-                        ]
-                    ]
-                ]
-            ],
-
-            // Setting Systems
-            [
-                'group' => 'audit_trails',
-                'sub_group' => [
-                    [
-                        'name' => 'admin_logs',
-                        'permission' => [
-                            [
-                                'name' => 'view_admin_logs',
-                                'label' => 'View Admin Logs',
-                            ]
-                        ]
-                    ],
-                    [
-                        'name' => 'api_logs',
-                        'permission' => [
-                            [
-                                'name' => 'view_api_logs',
-                                'label' => 'View Api Logs',
-                            ]
-                        ]
-                    ]
-                ]
-            ],
-            // Setting Systems
-            [
-                'group' => 'setting_systems',
-                'sub_group' => [
-                    [
-                        'name' => 'role_management',
-                        'permission' => [
-                            [
-                                'name' => 'view_systems_role_management',
-                                'label' => 'View Role Management',
-                            ]
-                        ]
-                    ],
-                    [
-                        'name' => 'user_management',
-                        'permission' => [
-                            [
-                                'name' => 'view_systems_user_management',
-                                'label' => 'View User Management',
-                            ]
-                        ]
-                    ]
-                ]
-            ],
+            GeneralPermissions::DATA,
+            AuditPermissions::DATA,
+            CarUnitPermissions::DATA,
+            TrailerPermissions::DATA,
+            DataPermissions::DATA,
+            DeliveriesMenuPermissions::DATA,
+            RedinessPermissions::DATA,
+            DriversPermissions::DATA,
+            UserManagementPermissions::DATA,
+            IncidentReportPermissions::DATA,
+            OnroadCallingStepsPermissions::DATA,
+            LocationPoolPermissions::DATA,
+            SettingSystemsPermissions::DATA,
+            DeliveryDetailPermissions::DATA,
+            CarUnitEquipmentPermissions::DATA,
+            TrailerQuestionsPermissions::DATA,
+            MovementUseCasePermissions::DATA,
         ];
 
-        // Create permissions 
+        // Create permissions
         try {
             $newPermission = [];
             foreach ($permissions as $group) {

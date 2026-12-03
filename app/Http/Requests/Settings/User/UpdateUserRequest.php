@@ -26,7 +26,11 @@ class UpdateUserRequest extends FormRequest
         return [
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email,' . $this->id,
+            'user_scope' => 'nullable|in:beyond_company,in_company',
+            'company_id' => 'nullable|integer|exists:companies,id',
             'role_id' => 'required|exists:roles,id',
+            'allowed_modules' => 'nullable|array',
+            'allowed_modules.*' => 'string|max:64',
             'password' => 'nullable|confirmed|min:6',
         ];
     }

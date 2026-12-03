@@ -78,6 +78,7 @@ const update = async () => {
 }
 
 const create = async () => {
+
     isLoading.value = true
     axios.post(route('settings.systems.user.create'), form.value)
         .then((res) => {
@@ -118,7 +119,8 @@ const create = async () => {
 </script>
 
 <template>
-    <VDialog :showModal="openDialog" :title="updateAction ? 'Update User' : 'Create User'" @opened="openForm" @closed="closeForm" size="xl">
+    <VDialog :showModal="openDialog" :title="updateAction ? 'Update User' : 'Create User'" @opened="openForm"
+        @closed="closeForm" size="xl">
         <template v-slot:close>
             <button class="text-slate-400 hover:text-slate-500" @click="$emit('close')">
                 <div class="sr-only">Close</div>
@@ -133,23 +135,25 @@ const create = async () => {
                 <VInput placeholder="Insert Name" label="Name" :required="true" v-model="form.name"
                     :errorMessage="formError.name" @update:modelValue="formError.name = ''" />
                 <VInput placeholder="Insert Email" label="Email" :required="true" v-model="form.email"
-                    :errorMessage="formError.email" @update:modelValue="formError.email = ''"
-                    type="email" />
+                    :errorMessage="formError.email" @update:modelValue="formError.email = ''" type="email" />
                 <div class="col-span-2">
-                    <VSelect placeholder="Choose Role" :required="true" v-model="form.role_id" :options="additional.role_list"
-                        label="Role" :errorMessage="formError.role_id" @update:modelValue="formError.role_id = ''" />
+                    <VSelect name="multiselect" placeholder="Choose Role" :required="true" v-model="form.role_id"
+                        :options="additional.role_list" label="Role" :errorMessage="formError.role_id"
+                        @update:modelValue="formError.role_id = ''" type="tags" />
                 </div>
                 <VInput placeholder="Insert Password" label="Password" :required="!updateAction" v-model="form.password"
                     :errorMessage="formError.password" @update:modelValue="formError.password = ''" type="password" />
-                <VInput placeholder="Confirm Password" label="Confirm Password" :required="!updateAction" v-model="form.password_confirmation"
-                    :errorMessage="formError.password_confirmation" @update:modelValue="formError.password_confirmation = '', formError.password = ''"
+                <VInput placeholder="Confirm Password" label="Confirm Password" :required="!updateAction"
+                    v-model="form.password_confirmation" :errorMessage="formError.password_confirmation"
+                    @update:modelValue="formError.password_confirmation = '', formError.password = ''"
                     type="password" />
             </div>
         </template>
         <template v-slot:footer>
             <div class="flex flex-wrap justify-end space-x-2">
                 <VButton label="Cancel" type="default" @click="$emit('close')" />
-                <VButton :is-loading="isLoading" :label="updateAction ? 'Update' : 'Create'" type="primary" @click="submit" />
+                <VButton :is-loading="isLoading" :label="updateAction ? 'Update' : 'Create'" type="primary"
+                    @click="submit" />
             </div>
         </template>
     </VDialog>

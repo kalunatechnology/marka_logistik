@@ -3,7 +3,7 @@ import { watch } from 'vue';
 import { bool, string, oneOf } from 'vue-types'
 
 const props = defineProps({
-    size: oneOf(['sm', 'md', 'lg', 'xl', '5xl', '2xl']).def('md'),
+    size: oneOf(['sm', 'md', 'lg', 'xl', '5xl', '2xl','3xl']).def('md'),
     showModal: bool().def(false).isRequired,
     title: string().isRequired,
     id: string().def("scrollbar-modal"),
@@ -28,13 +28,13 @@ watch(() => props.showModal, (newValue, oldValue) => {
         <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
             enter-to-class="opacity-100" leave-active-class="transition ease-out duration-100"
             leave-from-class="opacity-100" leave-to-class="opacity-0">
-            <div v-show="showModal" class="fixed inset-0 bg-slate-900 bg-opacity-30 z-30 transition-opacity"
+            <div v-if="showModal" class="fixed inset-0 bg-slate-900 bg-opacity-30 z-30 transition-opacity"
                 aria-hidden="true"></div>
         </transition>
         <transition enter-active-class="transition ease-in-out duration-200" enter-from-class="opacity-0 translate-y-4"
             enter-to-class="opacity-100 translate-y-0" leave-active-class="transition ease-in-out duration-200"
             leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 translate-y-4">
-            <div v-show="showModal" :id="id"
+            <div v-if="showModal" :id="id"
                 class="fixed inset-0 z-30 flex items-center my-4 justify-center transform px-4 sm:px-6 overflow-y-scroll  no-scrollbar"
                 role="dialog" aria-modal="true" :class="wrapperClass">
                 <div ref="modalContent" class="bg-white rounded shadow-lg w-full max-h-full no-scrollbar overflow-auto"
@@ -45,6 +45,7 @@ watch(() => props.showModal, (newValue, oldValue) => {
                         'max-w-lg': size === 'lg',
                         'max-w-xl': size === 'xl',
                         'max-w-2xl': size === '2xl',
+                        'max-w-3xl': size === '3xl',
                         'max-w-5xl': size === '5xl',
                     }">
                     <div class="px-5 py-3 border-b border-slate-200">

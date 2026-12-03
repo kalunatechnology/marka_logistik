@@ -26,14 +26,14 @@ class RoleManagementController extends AdminBaseController
             $result = new RoleManagementListResource($data);
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
     public function createRolePage()
     {
         return Inertia::render($this->source . 'settings/systems/role/create', [
-            "title" => 'Bookstore | Setting System Authentication',
+            "title" => 'Setting System Authentication',
             "additional" => [
                 'permission_list' => $this->roleManagementService->getPermissionList()
             ]
@@ -43,7 +43,7 @@ class RoleManagementController extends AdminBaseController
     public function editRolePage($id)
     {
         return Inertia::render($this->source . 'settings/systems/role/edit', [
-            "title" => 'Bookstore | Setting System Authentication',
+            "title" => 'Setting System Authentication',
             "additional" => [
                 'permission_list' => $this->roleManagementService->getPermissionList(),
                 'role' => $this->roleManagementService->findRoleById($id),
@@ -60,7 +60,7 @@ class RoleManagementController extends AdminBaseController
             $result = new SubmitRoleResource($data, 'Success Create New Role');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
@@ -72,7 +72,7 @@ class RoleManagementController extends AdminBaseController
             $result = new SubmitRoleResource($data, 'Success Update Role');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
@@ -84,7 +84,7 @@ class RoleManagementController extends AdminBaseController
             $result = new SubmitRoleResource($data, 'Success Delete Role');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 }

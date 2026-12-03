@@ -5,7 +5,7 @@ import VDialog from '@/components/VBlankDialog/index.vue';
 const props = defineProps({
     openDialog: bool(),
     size: oneOf(['sm', 'md', 'lg', 'xl']).def('md'),
-    type: oneOf(['danger', 'info']).def('info'),
+    type: oneOf(['danger', 'info','warning']).def('info'),
     headerLabel: string(),
     contentLabel: string(),
     closeLabel: string().def('cancel'),
@@ -32,6 +32,12 @@ const emit = defineEmits(['submitAlert', 'closeAlert'])
                             d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm1 12H7V7h2v5zM8 6c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
                     </svg>
                 </div>
+                <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-yellow-100 mx-auto" v-else-if="type === 'warning'">
+                    <svg class="w-4 h-4 shrink-0 fill-current text-yellow-500" viewBox="0 0 16 16">
+                        <path
+                            d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm1 12H7V7h2v5zM8 6c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z" />
+                    </svg>
+                </div>
 
                 <!-- Modal header -->
                 <div class="mb-2 mt-4">
@@ -48,6 +54,9 @@ const emit = defineEmits(['submitAlert', 'closeAlert'])
                         }} </button>
                     <button class="btn-sm bg-rose-500 hover:bg-rose-600 text-white" @click="$emit('submitAlert')"
                         v-if="type === 'danger'"> {{ submitLabel
+                        }}</button>
+                    <button class="btn-sm bg-primary hover:bg-primary/80 text-white" @click="$emit('submitAlert')"
+                        v-if="type === 'warning'"> {{ submitLabel
                         }}</button>
                 </div>
             </div>

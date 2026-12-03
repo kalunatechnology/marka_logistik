@@ -26,7 +26,11 @@ class CreateUserRequest extends FormRequest
         return [
             'name' => 'required|string',
             'email' => 'required|email|unique:users',
+            'user_scope' => 'nullable|in:beyond_company,in_company',
+            'company_id' => 'nullable|integer|exists:companies,id',
             'role_id' => 'required|exists:roles,id',
+            'allowed_modules' => 'nullable|array',
+            'allowed_modules.*' => 'string|max:64',
             'password' => 'required|confirmed|min:6',
         ];
     }

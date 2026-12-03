@@ -28,7 +28,7 @@ class UserManagementController extends AdminBaseController
             $result = new UserListResource($data);
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
@@ -40,7 +40,7 @@ class UserManagementController extends AdminBaseController
             $result = new SubmitUserResource($data, 'Success Create User');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
@@ -52,7 +52,7 @@ class UserManagementController extends AdminBaseController
             $result = new SubmitUserResource($data, 'Success Update User');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 
@@ -64,7 +64,7 @@ class UserManagementController extends AdminBaseController
             $result = new SubmitUserResource($data, 'Success Delete User');
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 }

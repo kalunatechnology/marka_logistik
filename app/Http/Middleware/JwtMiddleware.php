@@ -24,11 +24,11 @@ class JwtMiddleware extends ApiBaseController
             JWTAuth::parseToken()->authenticate();
         } catch (\Exception $e) {
             if ($e instanceof TokenInvalidException) {
-                return $this->exceptionError('Token is Invalid', 401);
+                return $this->exceptionError($e, 'Token is Invalid', 401);
             } elseif ($e instanceof TokenExpiredException) {
-                return $this->exceptionError('Token is Expired', 403);
+                return $this->exceptionError($e, 'Token is Expired', 403);
             } else {
-                return $this->exceptionError('Authorization Token not found', 403);
+                return $this->exceptionError($e, 'Authorization Token not found', 403);
             }
         }
 

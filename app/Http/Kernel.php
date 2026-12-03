@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\LogView;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -65,5 +66,8 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'JwtMiddleware' => \App\Http\Middleware\JwtMiddleware::class,
+        'log.request' => \App\Http\Middleware\LogRequest::class,
+        'role.system' => LogView::class,
+        'blueprint.access' => \App\Http\Middleware\EnsureCompanyBlueprintAccess::class,
     ];
 }

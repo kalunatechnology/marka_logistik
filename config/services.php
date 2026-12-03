@@ -31,4 +31,17 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'tile38' => [
+        'webhook_secret' => env('TILE38_WEBHOOK_SECRET'),
+    ],
+
+    'iot' => [
+        'telemetry_token' => env('IOT_TELEMETRY_TOKEN'),
+    ],
+
+    'marka_erp' => [
+        'webhook_url' => env('MARKA_ERP_WEBHOOK_URL'),
+        'api_key' => env('MARKA_ERP_API_KEY'),
+    ],
+
 ];

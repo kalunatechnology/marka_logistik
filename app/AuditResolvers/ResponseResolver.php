@@ -10,10 +10,15 @@ class ResponseResolver implements Resolver
 
     public static function resolve(Auditable $auditable = null)
     {
-        if (isset($auditable['response'])) {
-            return json_encode($auditable->response);
+        if (app()->runningInConsole()) {
+            return null;
         }
 
-        return null;
+        $response = [];
+        if (method_exists(request(), 'expectsJson')) {
+            $response['content'] = request()->getContent();
+        }
+
+        return json_encode($response);
     }
 }

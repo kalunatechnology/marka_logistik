@@ -29,7 +29,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            Route::middleware('api')
+            Route::middleware('api', 'log.request')
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 
@@ -46,7 +46,15 @@ class RouteServiceProvider extends ServiceProvider
     protected function configureRateLimiting()
     {
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            return Limit::perMinute(120)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('login', function (Request $request) {
+            return Limit::perMinute(10)->by($request->input('email', '') . '|' . $request->ip());
+        });
+
+        RateLimiter::for('iot-telemetry', function (Request $request) {
+            return Limit::perMinute(300)->by($request->header('X-IoT-Token') ?: ($request->user()?->id ?: $request->ip()));
         });
     }
 }

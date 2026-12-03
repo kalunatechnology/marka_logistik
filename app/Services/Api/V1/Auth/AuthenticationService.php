@@ -11,6 +11,12 @@ class AuthenticationService
             $user = auth('api')->user();
             $data = $user;
             $data['token'] = $token;
+
+            $hasRoleDriver = $user->roles->contains('name', 'driver');
+            if (!$hasRoleDriver) {
+                throw new \Exception('Anda tidak memiliki akses untuk aplikasi mobile', 403);
+            }
+
             return $data;
         } else {
             throw new \Exception('Email atau Password Anda salah, hub admin bila ingin merubahnya', 400);

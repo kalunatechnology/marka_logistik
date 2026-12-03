@@ -10,10 +10,10 @@ class RequestResolver implements Resolver
 
     public static function resolve(Auditable $auditable = null)
     {
-        if (isset($auditable['request'])) {
-            return json_encode($auditable->request);
+        if (app()->runningInConsole()) {
+            return null;
         }
 
-        return null;
+        return json_encode(request()->all());
     }
 }

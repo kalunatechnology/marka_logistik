@@ -12,10 +12,13 @@ class UserManagementService
     {
         $search = $request->search;
 
-        $query = User::query();
+        $query = User::forActiveCompany();
 
         $query->when(request('search', false), function ($q) use ($search) {
-            $q->where('name', 'like', '%' . $search . '%');
+            $q->where(function ($sub) use ($search) {
+                $sub->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%');
+            });
         });
 
         return $query->paginate(10);
@@ -25,19 +28,18 @@ class UserManagementService
     {
         $inputs = $request->only(['name', 'email']);
         $inputs['password'] = Hash::make($request->password);
+        $inputs['company_id'] = \App\Models\Concerns\BelongsToCompany::resolveActiveCompanyId() ?? 1;
 
         $user = User::create($inputs);
+        $user->syncRoles($request->role_id);
 
-        // Assign role after create user
-        $role = Role::findOrFail($request->role_id);
-        $user->assignRole($role->name);
 
         return $user;
     }
 
     public function deleteData($id)
     {
-        $user = User::findOrFail($id);
+        $user = User::forActiveCompany()->findOrFail($id);
         $user->delete();
 
         return $user;
@@ -45,15 +47,14 @@ class UserManagementService
 
     public function updateData($id, $request)
     {
-        $user = User::findOrFail($id);
+        $user = User::forActiveCompany()->findOrFail($id);
 
         $inputs = $request->only(['name', 'email']);
         $inputs['password'] = $request->password ? Hash::make($request->password) : $user->password;
         $user->update($inputs);
 
         // Sync role after update user
-        $role = Role::findOrFail($request->role_id);
-        $user->syncRoles($role->name);
+        $user->syncRoles($request->role_id);
 
         return $user;
     }

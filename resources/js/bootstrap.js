@@ -10,7 +10,12 @@ window._ = _;
 import axios from 'axios';
 window.axios = axios;
 
+axios.defaults.baseURL = import.meta.env.VITE_APP_BASE_URL;
+axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+axios.defaults.headers.common['X-CSRF-TOKEN'] = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+window.axios.defaults.headers.common['X-XSRF-TOKEN'] = document.cookie.split('; ').find(row => row.startsWith('XSRF-TOKEN=')).split('=')[1];
+window.axios.defaults.headers.common['X-CSRF-TOKEN'] = document.cookie.split('; ').find(row => row.startsWith('XSRF-TOKEN=')).split('=')[1];
 
 /**
  * Echo exposes an expressive API for subscribing to channels and listening

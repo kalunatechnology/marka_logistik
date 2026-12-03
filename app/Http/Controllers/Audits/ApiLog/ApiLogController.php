@@ -25,7 +25,7 @@ class ApiLogController extends AdminBaseController
             $result = new AdminLogListResource($data);
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 }

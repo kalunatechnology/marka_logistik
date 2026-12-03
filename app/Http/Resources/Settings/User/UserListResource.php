@@ -30,8 +30,29 @@ class UserListResource extends ResourceCollection
             'id' => $data->id,
             'name' => $data->name,
             'email' => $data->email,
-            'role' => $data->getRoleNames()->first(),
-            'role_id' => $data->roles->pluck('id')[0]
+            'user_scope' => $data->isBeyondCompany() ? 'beyond_company' : 'in_company',
+            'user_scope_label' => $data->isBeyondCompany() ? 'Beyond Company (Platform)' : 'In Company (Tenant)',
+            'company_id' => $data->company_id,
+            'company_name' => $data->isBeyondCompany()
+                ? 'Platform Global (Beyond Company)'
+                : ($data->company?->name ?? 'PT Marka Logistik Indonesia'),
+            'company_code' => $data->isBeyondCompany()
+                ? 'GLOBAL'
+                : ($data->company?->code ?? 'MRK'),
+            'department' => $data->isBeyondCompany() ? 'Platform Governance' : ($data->department ?? 'Operasional & Dispatch'),
+            'division' => $data->isBeyondCompany() ? 'Cross-Tenant' : ($data->division ?? '-'),
+            'is_company_admin' => (bool) $data->is_company_admin,
+            'allowed_modules' => is_array($data->allowed_modules) ? $data->allowed_modules : [],
+            // 'role' => $data->getRoleNames()->first(),
+            'role' => $data->getRoleNames(),
+            // 'role_id' => $data->roles->pluck('id')[0],
+            'role_id' => $data->roles->pluck('id'),
+            'phone_number' => $data->phone_number,
+            'profile_path' => $data->profile_path ? config('app.file_upload_endpoint') . $data->profile_path : null,
+            'born_city' => $data->born_city,
+            'born_date' => $data->born_date,
+            'ktp_number' => $data->ktp_number,
+            'photo_ktp_path' => $data->photo_ktp_path ? config('app.file_upload_endpoint') . $data->photo_ktp_path : null,
         ];
     }
 

@@ -10,124 +10,61 @@ module.exports = {
     theme: {
         extend: {
             colors: {
+                brand: {
+                    primary: "#0876CD",
+                    "primary-dark": "#163D64",
+                    "primary-soft": "#BAE6FD",
+                    "primary-pale": "#E7F2FF",
+                    muted: "#64748B",
+                },
                 primary: {
-                    DEFAULT: "#4F8CF6",
-                    hover: "#72A3F8",
-                    active: "#3F70C5",
+                    DEFAULT: "#0876CD",
+                    hover: "#1E88E5",
+                    active: "#163D64",
                 },
                 danger: {
-                    DEFAULT: "#F43F5E",
-                    hover: "#F6657E",
-                    active: "#C3324B",
+                    DEFAULT: "#DC2626",
+                    hover: "#EF4444",
+                    active: "#B91C1C",
                 },
                 success: {
                     DEFAULT: "#10B981",
-                    hover: "#40C79A",
-                    active: "#0D9467",
+                    hover: "#34D399",
+                    active: "#059669",
                 },
                 tertiary: {
                     DEFAULT: "#475569",
-                    hover: "#6C7787",
-                    active: "#394454",
+                    hover: "#64748B",
+                    active: "#334155",
                     disabled: "#94A3B8",
                 },
                 white: "#FFFFFF",
                 grey: "#94A3B8",
             },
             boxShadow: {
-                DEFAULT: "0px 8px 20px rgba(143, 142, 174, 0.15)",
+                DEFAULT: "0 1px 3px rgba(0, 0, 0, 0.04)",
+                card: "0 1px 3px rgba(0, 0, 0, 0.04)",
+                "card-md": "0 4px 12px rgba(8, 118, 205, 0.08)",
                 md: "0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.02)",
                 lg: "0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.01)",
                 xl: "0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.01)",
             },
-            outline: {
-                blue: "2px solid rgba(0, 112, 244, 0.5)",
-            },
             fontFamily: {
-                inter: ["Inter", "sans-serif"],
-            },
-            fontSize: {
-                xs: ["0.75rem", { lineHeight: "1.5" }],
-                sm: ["0.875rem", { lineHeight: "1.5715" }],
-                base: ["1rem", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
-                lg: [
-                    "1.125rem",
-                    { lineHeight: "1.5", letterSpacing: "-0.01em" },
-                ],
-                xl: [
-                    "1.25rem",
-                    { lineHeight: "1.5", letterSpacing: "-0.01em" },
-                ],
-                "2xl": [
-                    "1.5rem",
-                    { lineHeight: "1.33", letterSpacing: "-0.01em" },
-                ],
-                "3xl": [
-                    "1.88rem",
-                    { lineHeight: "1.33", letterSpacing: "-0.01em" },
-                ],
-                "4xl": [
-                    "2.25rem",
-                    { lineHeight: "1.25", letterSpacing: "-0.02em" },
-                ],
-                "5xl": [
-                    "3rem",
-                    { lineHeight: "1.25", letterSpacing: "-0.02em" },
-                ],
-                "6xl": [
-                    "3.75rem",
-                    { lineHeight: "1.2", letterSpacing: "-0.02em" },
-                ],
-            },
-            screens: {
-                xs: "375px",
-                sm: "480px",
-                md: "768px",
-                lg: "976px",
-                xl: "1440px",
-            },
-            borderWidth: {
-                3: "3px",
-            },
-            minWidth: {
-                36: "9rem",
-                44: "11rem",
-                56: "14rem",
-                60: "15rem",
-                72: "18rem",
-                80: "20rem",
-            },
-            maxWidth: {
-                "8xl": "88rem",
-                "9xl": "96rem",
-            },
-            zIndex: {
-                60: "60",
+                sans: ["Fira Sans", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+                inter: ["Fira Sans", "Inter", "sans-serif"],
+                tinos: ["Tinos", "serif"],
             },
         },
     },
     plugins: [
-        // eslint-disable-next-line global-require
         require("@tailwindcss/forms"),
-        require('@headlessui/tailwindcss'),
-        // add custom variant for expanding sidebar
         plugin(({ addVariant, e }) => {
             addVariant("sidebar-expanded", ({ modifySelectors, separator }) => {
                 modifySelectors(
                     ({ className }) =>
-                        `.sidebar-expanded .${e(
-                            `sidebar-expanded${separator}${className}`
-                        )}`
+                        `.sidebar-expanded .${e(`sidebar-expanded${separator}${className}`)}`
                 );
             });
         }),
     ],
-    css: {
-        postCss: {
-            plugins: {
-                tailwindcss: {},
-                autoprefixer: {},
-            },
-        },
-    },
 };

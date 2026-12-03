@@ -7,7 +7,7 @@ export default {
 import axios from "axios";
 import { notify } from "notiwind";
 import { object, string } from "vue-types";
-import { Head } from "@inertiajs/inertia-vue3";
+import { Head } from "@inertiajs/vue3";
 import { ref, onMounted, reactive } from "vue";
 import AppLayout from "@/layouts/apps.vue";
 import debounce from "@/composables/debounce";
@@ -61,7 +61,7 @@ const updateAction = ref(false);
 const itemSelected = ref({});
 const openAlert = ref(false);
 const openModalForm = ref(false);
-const heads = ["Name", "Email", "Role", ""];
+const heads = ["Nama & Email", "Perusahaan (Tenant)", "Departemen & Divisi", "Role", ""];
 const isLoading = ref(true);
 
 const props = defineProps({
@@ -149,7 +149,9 @@ const closeAlert = () => {
 
 const deleteHandle = async () => {
     axios
-        .delete(route("settings.systems.user.delete", { id: itemSelected.value.id }))
+        .delete(
+            route("settings.systems.user.delete", { id: itemSelected.value.id })
+        )
         .then((res) => {
             notify(
                 {
@@ -174,7 +176,11 @@ const deleteHandle = async () => {
             );
         });
 };
-
+const formatRole = (roles) => {
+    return roles
+        .map((role) => role.replace(/\b\w/g, (char) => char.toUpperCase())) // Kapitalisasi huruf pertama setiap kata
+        .join(", ");
+};
 onMounted(() => {
     getData(1);
 });
@@ -183,18 +189,18 @@ onMounted(() => {
 <template>
     <Head :title="props.title" />
     <VBreadcrumb :routes="breadcrumb" />
-    <div class="mb-4 sm:mb-6 flex justify-between items-center">
-        <h1 class="text-2xl md:text-3xl text-slate-800 font-bold">
+    <div class="flex items-center justify-between mb-4 sm:mb-6">
+        <h1 class="text-2xl font-bold md:text-3xl text-slate-800">
             System Settings
         </h1>
     </div>
-    <div class="bg-white shadow-lg rounded-sm mb-8">
+    <div class="mb-8 bg-white rounded-sm shadow-lg">
         <div class="flex flex-col md:flex-row md:-mr-px">
             <VSidebarSetting :module="additional.menu" />
             <div class="grow">
                 <!-- Panel Header -->
                 <div class="border-b">
-                    <h2 class="text-2xl text-slate-800 font-bold p-6">
+                    <h2 class="p-6 text-2xl font-bold text-slate-800">
                         Role Management
                     </h2>
                 </div>
@@ -203,7 +209,7 @@ onMounted(() => {
                     <!-- Table  -->
                     <section>
                         <header
-                            class="block justify-between items-center sm:flex py-6 px-4"
+                            class="items-center justify-between block px-4 py-6 sm:flex"
                         >
                             <h2 class="font-semibold text-slate-800">
                                 All Users
@@ -212,7 +218,7 @@ onMounted(() => {
                                 }}</span>
                             </h2>
                             <div
-                                class="mt-3 sm:mt-0 flex space-x-2 sm:justify-between justify-end"
+                                class="flex justify-end mt-3 space-x-2 sm:mt-0 sm:justify-between"
                             >
                                 <!-- Filter -->
                                 <VFilter @search="searchHandle" />
@@ -236,15 +242,15 @@ onMounted(() => {
                             </tr>
                             <tr v-else-if="query.length === 0 && !isLoading">
                                 <td
-                                    class="overflow-hidden my-2"
+                                    class="my-2 overflow-hidden"
                                     :colspan="heads.length"
                                 >
                                     <div
-                                        class="flex items-center flex-col w-full my-32"
+                                        class="flex flex-col items-center w-full my-32"
                                     >
                                         <VEmpty />
                                         <div
-                                            class="mt-9 text-slate-500 text-xl md:text-xl font-medium"
+                                            class="text-xl font-medium mt-9 text-slate-500 md:text-xl"
                                         >
                                             Result not found.
                                         </div>
@@ -256,19 +262,27 @@ onMounted(() => {
                                 :key="index"
                                 v-else
                             >
-                                <td class="px-4 whitespace-nowrap h-16">
-                                    {{ data.name }}
+                                <td class="h-16 px-4 whitespace-nowrap">
+                                    <div class="font-bold text-slate-900 text-xs">{{ data.name }}</div>
+                                    <div class="text-[11px] text-slate-500">{{ data.email }}</div>
                                 </td>
-                                <td class="px-4 whitespace-nowrap h-16">
-                                    {{ data.email }}
+                                <td class="h-16 px-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[#E7F2FF] text-[#163D64] border border-sky-200">
+                                        <span>{{ data.company_name }}</span>
+                                        <span class="px-1.5 py-0.2 rounded bg-[#163D64] text-white text-[10px]">{{ data.company_code }}</span>
+                                    </span>
+                                </td>
+                                <td class="h-16 px-4 whitespace-nowrap">
+                                    <div class="text-xs font-semibold text-slate-800">{{ data.department }}</div>
+                                    <div class="text-[11px] text-slate-500">{{ data.division }}</div>
                                 </td>
                                 <td
-                                    class="px-4 whitespace-nowrap h-16 capitalize"
+                                    class="h-16 px-4 capitalize whitespace-nowrap"
                                 >
-                                    {{ data.role }}
+                                    {{ formatRole(data.role) }}
                                 </td>
                                 <td
-                                    class="px-4 whitespace-nowrap h-16 text-right"
+                                    class="h-16 px-4 text-right whitespace-nowrap"
                                 >
                                     <VDropdownEditMenu
                                         class="relative inline-flex r-0"
@@ -284,7 +298,7 @@ onMounted(() => {
                                             @click="handleEditModal(data)"
                                         >
                                             <div
-                                                class="flex items-center space-x-2 p-3"
+                                                class="flex items-center p-3 space-x-2"
                                             >
                                                 <span>
                                                     <VEdit color="primary" />
@@ -296,7 +310,7 @@ onMounted(() => {
                                             class="cursor-pointer hover:bg-slate-100"
                                         >
                                             <div
-                                                class="flex justify-between items-center space-x-2 p-3"
+                                                class="flex items-center justify-between p-3 space-x-2"
                                                 @click="alertDelete(data)"
                                             >
                                                 <span>

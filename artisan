@@ -1,6 +1,9 @@
 #!/usr/bin/env php
 <?php
 
+// Redam deprecation notice PHP 8.4 di terminal
+error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED & ~E_NOTICE);
+
 define('LARAVEL_START', microtime(true));
 
 /*

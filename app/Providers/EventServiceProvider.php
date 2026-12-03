@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Events\PushNotificationEvent;
 use Illuminate\Support\Facades\Event;
 use App\Listeners\RoleEventSubscriber;
 use Illuminate\Auth\Events\Registered;
 use App\Listeners\AuthenticationEventSubscriber;
+use App\Listeners\PushNotificationListener;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
@@ -19,6 +21,9 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
+        ],
+        PushNotificationEvent::class => [
+            PushNotificationListener::class,
         ],
     ];
 

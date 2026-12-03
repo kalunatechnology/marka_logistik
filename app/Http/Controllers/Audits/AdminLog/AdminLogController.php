@@ -9,9 +9,10 @@ use App\Http\Resources\Audits\AdminLog\AdminLogListResource;
 
 class AdminLogController extends AdminBaseController
 {
-    public function __construct(AdminLogService $adminLogService) {
+    public function __construct(AdminLogService $adminLogService)
+    {
         $this->adminLogService = $adminLogService;
-        
+
         $this->title = "Audit Logs";
         $this->path = "audits/adminLog/index";
     }
@@ -24,7 +25,7 @@ class AdminLogController extends AdminBaseController
             $result = new AdminLogListResource($data);
             return $this->respond($result);
         } catch (\Exception $e) {
-            return $this->exceptionError($e->getMessage());
+            return $this->exceptionError($e, $e->getMessage());
         }
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\GeneralException;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
@@ -17,14 +18,17 @@ class AdminBaseController extends Controller
 
     public function index(Request $request): Response
     {
+        $nameApps = config('app.name');
         return Inertia::render($this->source . $this->path, [
-            "title" => $this->title,
+            "title" => "$nameApps | $this->title",
             "additional" => $this->data
         ]);
     }
 
-    public function exceptionError($exception, $status = 400)
+    public function exceptionError($e, $exception, $status = 400)
     {
+        report(new GeneralException($e));
+
         return response()->json([
             'meta' => [
                 "success" => false,
@@ -76,5 +80,5 @@ class AdminBaseController extends Controller
 
 
         return $data['results']->setPath(url()->current() . '?' . http_build_query(['per_page' => $per_page]));
-    } 
+    }
 }

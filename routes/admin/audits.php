@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Audits\ApiLog\ApiLogController;
 use App\Http\Controllers\Audits\AdminLog\AdminLogController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------

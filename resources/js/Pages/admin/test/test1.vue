@@ -15,7 +15,7 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="mb-4 sm:mb-6 flex justify-between items-center">
-        <h1 class="text-2xl md:text-3xl text-slate-800 font-bold">Test 1</h1>
+    <div class="flex items-center justify-between mb-4 sm:mb-6">
+        <h1 class="text-2xl font-bold md:text-3xl text-slate-800">Test 1</h1>
     </div>
 </template>

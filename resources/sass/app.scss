@@ -1,15 +1,15 @@
 // TailwindCss
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
 
 // Additional styles
-@import "additional-styles/utility-patterns.scss";
-@import "additional-styles/range-slider.scss";
-@import "additional-styles/toggle-switch.scss";
-@import "additional-styles/flatpickr.scss";
-@import "additional-styles/theme.scss";
-@import "additional-styles/custom.scss";
-@import "@vueform/multiselect/themes/default.css";
+@use "additional-styles/utility-patterns";
+@use "additional-styles/range-slider";
+@use "additional-styles/toggle-switch";
+@use "additional-styles/flatpickr";
+@use "additional-styles/theme";
+@use "additional-styles/custom";
+@use "@vueform/multiselect/themes/default.css";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=fallback');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=fallback");
