@@ -9,8 +9,8 @@ import { notify } from "notiwind";
 import { reactive, ref, onMounted } from "vue";
 import { any, object, string } from "vue-types";
 import AppLayout from "@/layouts/apps.vue";
-import VRadio from "@/components/VRadio/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VRadio from "@/components/VRadio/Index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VCheckbox from "@/components/VCheckbox/index.vue";
 import DetailLayout from "./../../DetailLayout.vue";
 

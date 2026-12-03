@@ -14,7 +14,7 @@ import { object, string } from "vue-types";
 import AppLayout from "@/layouts/apps.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VFilter from "./Filter.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VDataTable from "@/components/VDataTable/index.vue";
 import VEmpty from "@/components/src/icons/VEmpty.vue";
 import VLoading from "@/components/VLoading/index.vue";

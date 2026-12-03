@@ -15,7 +15,7 @@ import AppLayout from "@/layouts/apps.vue";
 import VDataTable from "@/components/VDataTable/index.vue";
 import VPagination from "@/components/VPagination/index.vue";
 import VDropdownEditMenu from "@/components/VDropdownEditMenu/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VEmpty from "@/components/src/icons/VEmpty.vue";
 import VTrash from "@/components/src/icons/VTrash.vue";
 import VEdit from "@/components/src/icons/VEdit.vue";

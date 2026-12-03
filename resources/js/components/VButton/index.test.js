@@ -1,6 +1,6 @@
 // Import the `mount()` method from Vue Test Utils
 import { mount } from "@vue/test-utils";
-import VButton from "./index.vue";
+import VButton from "./Index.vue";
 import { describe, expect, test } from "vitest";
 
 describe("test label button is same with props label", () => {

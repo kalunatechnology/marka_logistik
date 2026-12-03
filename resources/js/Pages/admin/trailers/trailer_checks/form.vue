@@ -12,14 +12,14 @@ import { Head, Link } from "@inertiajs/vue3";
 import { ref, onMounted, reactive, computed } from "vue";
 import AppLayout from "@/layouts/apps.vue";
 import VBack from "@/components/src/icons/VBack.vue";
-import VButton from "@/components/VButton/index.vue";
-import VInput from "@/components/VInput/index.vue";
+import VButton from "@/components/VButton/Index.vue";
+import VInput from "@/components/VInput/Index.vue";
 import VUpload from "@/components/VUpload/index.vue";
 import VSelect from "@/components/VSelect/index.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import debounce from "@/composables/debounce";
 import { router } from "@inertiajs/vue3";
-import VRadio from "@/components/VRadio/index.vue";
+import VRadio from "@/components/VRadio/Index.vue";
 
 const props = defineProps({
     title: string(),

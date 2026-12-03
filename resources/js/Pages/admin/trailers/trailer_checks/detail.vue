@@ -11,7 +11,7 @@ import AppLayout from "@/layouts/apps.vue";
 import VBack from "@/components/src/icons/VBack.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VBadge from "@/components/VBadge/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import { router } from "@inertiajs/vue3";
 
 const props = defineProps({

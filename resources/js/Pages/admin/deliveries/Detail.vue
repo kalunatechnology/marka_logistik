@@ -13,7 +13,7 @@ import AppLayout from "@/layouts/apps.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VSidebarDetailDelivery from "@/components/VSidebarDetailDelivery/index.vue";
 import ModalMapPoolChecked from "./ModalMapPoolChecked.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VAlert from "@/components/VAlert/index.vue";
 import DetailLayout from "./DetailLayout.vue";
 import ModalEditDelivery from "./ModalEditDelivery.vue";

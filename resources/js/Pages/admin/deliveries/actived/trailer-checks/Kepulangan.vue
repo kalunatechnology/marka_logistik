@@ -14,10 +14,10 @@ import AppLayout from "@/layouts/apps.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VAlert from "@/components/VAlert/index.vue";
 import VSidebarDetailDelivery from "@/components/VSidebarDetailDelivery/index.vue";
-import VRadio from "@/components/VRadio/index.vue";
-import VInput from "@/components/VInput/index.vue";
+import VRadio from "@/components/VRadio/Index.vue";
+import VInput from "@/components/VInput/Index.vue";
 import VUpload from "@/components/VUpload/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import DetailLayout from "./../../DetailLayout.vue";
 
 const breadcrumb = [

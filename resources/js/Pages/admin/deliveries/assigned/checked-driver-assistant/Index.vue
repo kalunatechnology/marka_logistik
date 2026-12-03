@@ -16,10 +16,10 @@ import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VSelect from "@/components/VSelect/index.vue";
 import VLoading from "@/components/VLoading/index.vue";
 import VSidebarDetailDelivery from "@/components/VSidebarDetailDelivery/index.vue";
-import VButton from "@/components/VButton/index.vue";
-import VInput from "@/components/VInput/index.vue";
+import VButton from "@/components/VButton/Index.vue";
+import VInput from "@/components/VInput/Index.vue";
 import VTextarea from "@/components/VTextarea/index.vue";
-import VRadio from "@/components/VRadio/index.vue";
+import VRadio from "@/components/VRadio/Index.vue";
 import VAlert from "@/components/VAlert/index.vue";
 import DetailLayout from "./../../DetailLayout.vue";
 

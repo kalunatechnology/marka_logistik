@@ -4,9 +4,9 @@ import { ref, computed } from "vue";
 import { bool, object } from "vue-types";
 import { notify } from "notiwind";
 import VDialog from '@/components/VDialog/index.vue';
-import VButton from '@/components/VButton/index.vue';
+import VButton from '@/components/VButton/Index.vue';
 import VSelect from '@/components/VSelect/index.vue';
-import VInput from '@/components/VInput/index.vue';
+import VInput from '@/components/VInput/Index.vue';
 
 const props = defineProps({
     openDialog: bool(),

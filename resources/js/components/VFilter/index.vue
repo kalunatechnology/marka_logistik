@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import { string, bool } from "vue-types";
 
 const props = defineProps({

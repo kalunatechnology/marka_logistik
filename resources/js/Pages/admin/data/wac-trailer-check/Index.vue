@@ -211,7 +211,7 @@ import VPagination from "@/components/VPagination/index.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VLoading from "@/components/VLoading/index.vue";
 import VEmpty from "@/components/src/icons/VEmpty.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VBadge from "@/components/VBadge/index.vue";
 import VAlert from "@/components/VAlert/index.vue";
 import VEdit from "@/components/src/icons/VEdit.vue";

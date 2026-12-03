@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue"
 import dayjs from "dayjs"
-import VInput from '@/components/VInput/index.vue';
+import VInput from '@/components/VInput/Index.vue';
 import VFilter from '@/components/VFilter/index.vue';
 import VDropdownSort from '@/components/VDropdownSort/index.vue';
 

@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { bool, object } from "vue-types";
 import VDialog from '@/components/VDialog/index.vue';
-import VButton from '@/components/VButton/index.vue';
+import VButton from '@/components/VButton/Index.vue';
 
 const props = defineProps({
     openDialog: bool(),

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
-import VToast from "./index.vue";
+import VToast from "./Index.vue";
 
 describe("test props type", () => {
     test("renders the correct style for type props primary", () => {

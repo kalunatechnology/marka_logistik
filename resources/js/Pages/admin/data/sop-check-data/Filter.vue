@@ -2,9 +2,9 @@
 import { ref } from "vue";
 import { any, object } from "vue-types";
 import dayjs from "dayjs";
-import VInput from "@/components/VInput/index.vue";
+import VInput from "@/components/VInput/Index.vue";
 import VSelect from "@/components/VSelect/index.vue";
-import VRadio from "@/components/VRadio/index.vue";
+import VRadio from "@/components/VRadio/Index.vue";
 import VFilter from "@/components/VFilter/index.vue";
 import VCheckbox from "@/components/VCheckbox/index.vue";
 import { add } from "lodash";

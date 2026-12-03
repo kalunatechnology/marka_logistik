@@ -8,8 +8,8 @@ export default {
 import axios from "axios";
 import { notify } from "notiwind";
 import { Link } from "@inertiajs/vue3";
-import VInput from "@/components/VInput/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VInput from "@/components/VInput/Index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import { string } from "vue-types";
 import { reactive, ref, watch } from "vue";
 

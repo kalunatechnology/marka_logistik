@@ -9,8 +9,8 @@ import dayjs from "dayjs";
 
 import VBack from "@/components/src/icons/VBack.vue";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
-import VButton from "@/components/VButton/index.vue";
-import VInput from "@/components/VInput/index.vue";
+import VButton from "@/components/VButton/Index.vue";
+import VInput from "@/components/VInput/Index.vue";
 import VSelect from "@/components/VSelect/index.vue";
 import VUpload from "@/components/VUpload/index.vue";
 import VSwitch from "@/components/VSwitch/index.vue";

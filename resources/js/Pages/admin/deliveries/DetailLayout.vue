@@ -100,7 +100,7 @@ import { object, string, array } from "vue-types";
 import { Head } from "@inertiajs/vue3";
 import VBreadcrumb from "@/components/VBreadcrumb/index.vue";
 import VSidebarDetailDelivery from "@/components/VSidebarDetailDelivery/index.vue";
-import VButton from "@/components/VButton/index.vue";
+import VButton from "@/components/VButton/Index.vue";
 import VAlert from "@/components/VAlert/index.vue";
 import { notify } from "notiwind";
 import { router } from "@inertiajs/vue3";

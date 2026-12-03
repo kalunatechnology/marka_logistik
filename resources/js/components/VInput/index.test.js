@@ -1,6 +1,6 @@
 // Import the `mount()` method from Vue Test Utils
 import { mount } from "@vue/test-utils";
-import VInput from "./index.vue";
+import VInput from "./Index.vue";
 import { describe, expect, test } from "vitest";
 
 describe("test placeholder input is same with props placeholder", () => {

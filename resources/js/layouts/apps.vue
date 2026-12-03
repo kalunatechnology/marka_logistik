@@ -6,7 +6,7 @@ import { array } from "vue-types";
 import { router, usePage } from "@inertiajs/vue3";
 import VSidebar from "@/components/VSidebar/index.vue";
 import VHeader from "@/components/VHeader/index.vue";
-import VNotification from "@/components/VNotification/index.vue";
+import VNotification from "@/components/VNotification/Index.vue";
 
 const sidebarOpen = ref(true);
 const isNavigating = ref(false);

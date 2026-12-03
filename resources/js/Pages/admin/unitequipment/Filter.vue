@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import { any } from "vue-types";
-import VInput from "@/components/VInput/index.vue";
+import VInput from "@/components/VInput/Index.vue";
 
 const searchValue = ref("");
 
